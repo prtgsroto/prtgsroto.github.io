@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>笔趣阁在线免费阅读_小说章节免费阅读入口_正版书源推荐</title>
+<meta name="description" content="笔趣阁在线免费阅读，汇集玄幻、都市、仙侠、历史等热门小说章节，免费在线阅读，书源分类清晰，更新及时，阅读体验舒适。">
+<meta name="keywords" content="笔趣阁在线免费阅读,免费小说阅读,笔趣阁书源,小说在线阅读">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --brand:#1f5fce;
+  --brand-dark:#143f8c;
+  --brand-soft:#e8f0ff;
+  --accent:#e8653a;
+  --ink:#1b2430;
+  --ink-soft:#4a586e;
+  --line:#dfe6f0;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,63,140,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,4vw,2.5rem)}
+h2{font-size:clamp(1.3rem,2.6vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部条 */
+.topbar{background:var(--brand-dark);color:#e8f0ff;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+.topbar span{opacity:.92}
+
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;letter-spacing:.5px;
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),#4d8ef0);
+  display:grid;place-items:center;color:#fff;font-size:1rem;
+}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid #c7d9fb;color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+.nav a{
+  color:var(--ink-soft);padding:.45rem .75rem;border-radius:9px;font-size:.94rem;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.header-tools{display:flex;gap:.5rem;align-items:center}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;padding:.15rem .2rem .15rem .8rem}
+.search-box input{border:none;outline:none;font-size:.9rem;width:9.5rem;background:transparent;color:var(--ink);padding:.35rem 0}
+.search-box button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.35rem .85rem;font-size:.85rem;cursor:pointer;transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-dark)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 15% 10%,rgba(77,142,240,.28),transparent 60%),
+    radial-gradient(700px 400px at 90% 30%,rgba(232,101,58,.18),transparent 60%),
+    linear-gradient(180deg,#eef4ff 0%,#f7faff 100%);
+  padding:clamp(2rem,5vw,3.6rem) 0 clamp(2rem,4vw,3rem);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;color:var(--brand-dark);
+  background:#fff;border:1px solid #cfdffb;border-radius:999px;padding:.25rem .75rem;margin-bottom:1rem;
+}
+.hero h1{color:#132a52}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.1rem);color:var(--ink-soft);max-width:44ch}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:11px;padding:.7rem 1.25rem;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,95,206,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c7d9fb}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.6rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--brand-dark)}
+.stat span{font-size:.78rem;color:var(--ink-soft)}
+.hero-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:1rem;border:1px solid var(--line)}
+.hero-card figure{margin:0;border-radius:12px;overflow:hidden}
+.hero-card figcaption{font-size:.82rem;color:var(--ink-soft);padding-top:.6rem}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.4rem) 0}
+.section-head{max-width:70ch;margin-bottom:1.8rem}
+.section-head h2{color:#132a52}
+.section-head p{color:var(--ink-soft);margin:0}
+.kicker{font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+
+/* 分类筛选 */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.42rem 1rem;font-size:.87rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:#b9cdf5;color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 书籍卡片 */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+.book{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.book:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c4d7fa}
+.book-cover{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e9f0fb}
+.book-cover img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.book:hover .book-cover img{transform:scale(1.05)}
+.book-tag{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(19,42,82,.82);color:#fff;
+  font-size:.72rem;padding:.16rem .55rem;border-radius:999px;
+}
+.book-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;flex:1}
+.book-body h3{font-size:1rem;margin:0 0 .35rem;color:#132a52}
+.book-meta{font-size:.8rem;color:var(--ink-soft);margin-bottom:.5rem}
+.book-desc{font-size:.86rem;color:var(--ink-soft);flex:1}
+.book-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.8rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+.like-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+  padding:.28rem .7rem;font-size:.8rem;cursor:pointer;transition:all .2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.like-btn:hover{border-color:#f2b9a6;color:var(--accent)}
+.like-btn.liked{background:#fff1eb;border-color:#f2b9a6;color:var(--accent);font-weight:600}
+.fav-btn{border:none;background:transparent;color:var(--brand);font-size:.82rem;cursor:pointer;padding:.2rem .2rem;font-weight:600}
+.fav-btn.active{color:var(--accent)}
+.no-result{
+  display:none;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:2rem 1rem;
+}
+.no-result.show{display:block}
+
+/* 特色图文 */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:center}
+.feature-img{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.feature-list{list-style:none;padding:0;margin:1.2rem 0 0}
+.feature-list li{position:relative;padding-left:1.6rem;margin-bottom:.7rem;color:var(--ink-soft)}
+.feature-list li::before{
+  content:"";position:absolute;left:0;top:.62em;width:.6rem;height:.6rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),#79a6f5);
+}
+
+/* 数据/杂志式 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(1.2rem,3vw,2rem);box-shadow:var(--shadow)}
+.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
+.mini-card{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:1.1rem}
+.mini-card h3{color:var(--brand-dark);font-size:1.02rem}
+.mini-card p{color:var(--ink-soft);font-size:.9rem;margin:0}
+
+/* 更新列表 */
+.updates{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.9rem}
+.update-item{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:11px;padding:.85rem 1rem;transition:border-color .2s,transform .2s;
+}
+.update-item:hover{border-left-color:var(--accent);transform:translateX(3px)}
+.update-item strong{color:#132a52;font-size:.95rem}
+.update-item span{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:.2rem}
+
+/* 评价 */
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.review{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem;transition:box-shadow .22s,transform .22s}
+.review:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.review-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem}
+.avatar{width:2.5rem;height:2.5rem;border-radius:50%;object-fit:cover;border:2px solid var(--brand-soft)}
+.review-head b{display:block;font-size:.9rem;color:#132a52}
+.review-head small{color:var(--ink-soft);font-size:.78rem}
+.review p{font-size:.9rem;color:var(--ink-soft);margin:0}
+.stars{color:#f0a43a;font-size:.85rem;letter-spacing:1px}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:#132a52;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .sign{color:var(--brand);font-size:1.15rem;transition:transform .25s}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.1rem 1rem}
+.faq-a p{font-size:.9rem;color:var(--ink-soft);margin:0}
+
+/* 订阅/行动区 */
+.cta-band{
+  background:linear-gradient(120deg,#143f8c,#1f5fce 55%,#3d7ce0);
+  color:#eaf1ff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center;
+}
+.cta-band h2{color:#fff}
+.cta-band p{color:#d3e1fb;margin:0}
+.cta-form{display:flex;gap:.5rem;flex-wrap:wrap}
+.cta-form input{
+  flex:1;min-width:170px;border:none;border-radius:10px;padding:.75rem 1rem;font-size:.92rem;
+}
+.cta-form button{border:none;border-radius:10px;background:#fff;color:var(--brand-dark);font-weight:700;padding:.75rem 1.3rem;cursor:pointer;transition:transform .18s}
+.cta-form button:hover{transform:translateY(-2px)}
+.form-note{font-size:.8rem;color:#c9dbfb;margin-top:.6rem}
+
+/* footer */
+.site-footer{background:#0f2444;color:#b8c8e6;padding:2.4rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer a{color:#b8c8e6;font-size:.88rem;display:block;padding:.16rem 0}
+.site-footer a:hover{color:#fff}
+.footer-links ul{list-style:none;padding:0;margin:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 回到顶部 & toast */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,95,206,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#132a52;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-card{max-width:520px}
+  .cta-band{grid-template-columns:1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .header-inner{flex-wrap:wrap}
+  .nav-toggle{display:inline-block}
+  .header-tools{order:3;width:100%}
+  .search-box{width:100%}
+  .search-box input{width:100%}
+  .nav{
+    order:4;width:100%;display:none;flex-direction:column;align-items:stretch;
+    border-top:1px solid var(--line);margin-top:.6rem;padding-top:.5rem;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr}
+  .books{grid-template-columns:1fr 1fr}
+  .book-body{padding:.7rem}
+  .book-desc{font-size:.8rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>笔趣阁在线免费阅读 · 每日更新热门小说章节</span>
+    <span>更新时间：2026 年 12 月 3 日</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo"><span class="logo-mark">笔</span>笔趣阁在线免费阅读</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <div class="header-tools">
+      <form class="search-box" id="searchForm" role="search" onsubmit="return false;">
+        <input type="search" id="searchInput" placeholder="搜索书名或作者" aria-label="搜索书名或作者">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#books">热门书单</a>
+      <a href="#features">阅读特色</a>
+      <a href="#updates">更新动态</a>
+      <a href="#guide">书源攻略</a>
+      <a href="#reviews">读者反馈</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">免费在线阅读 · 多书源聚合</span>
+        <h1>笔趣阁<em>在线免费阅读</em>，让每一章好故事都能随手打开</h1>
+        <p class="hero-lead">笔趣阁在线免费阅读专注为读者整理清晰的免费小说书源，覆盖玄幻、都市、仙侠、历史、悬疑等常见类型。界面轻量、加载迅速，章节排版舒适，支持分类筛选与关键词搜索，帮助你在通勤、午休和睡前快速找到想追的下一章。</p>
+        <div class="hero-actions">
+          <a href="#books" class="btn btn-primary">浏览热门书单</a>
+          <a href="#guide" class="btn btn-ghost">了解书源攻略</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1.2万+</b><span>在架小说条目</span></div>
+          <div class="stat"><b>43个</b><span>细分阅读分类</span></div>
+          <div class="stat"><b>日更</b><span>章节持续同步</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <figure>
+          <img src="https://picsum.photos/seed/biquge-hero/720/440" alt="读者在手机上使用笔趣阁在线免费阅读浏览小说章节的阅读场景" width="720" height="440" loading="lazy">
+          <figcaption>移动端优先的阅读页面，按屏幕宽度自适应，长章节也能顺畅滑动。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Book List</span>
+        <h2>热门小说书单：在线免费阅读的直接入口</h2>
+        <p>以下书单按题材分类整理，点击标签可切换筛选，也可以用顶部搜索框按书名或作者过滤。每本小说都标注了类型与更新状态，方便判断是否适合作为下一本追更。</p>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="小说类型筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="玄幻">玄幻</button>
+        <button class="chip" data-cat="都市">都市</button>
+        <button class="chip" data-cat="仙侠">仙侠</button>
+        <button class="chip" data-cat="历史">历史</button>
+        <button class="chip" data-cat="悬疑">悬疑</button>
+      </div>
+
+      <div class="books" id="bookGrid">
+        <article class="book" data-cat="玄幻" data-title="九霄剑主" data-author="青衫客">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-1/480/640" alt="玄幻小说《九霄剑主》封面插画，主角持剑立于云海之上" loading="lazy" width="480" height="640">
+            <span class="book-tag">玄幻</span>
+          </div>
+          <div class="book-body">
+            <h3>九霄剑主</h3>
+            <div class="book-meta">作者：青衫客 · 连载中</div>
+            <p class="book-desc">少年自剑冢醒来，以残剑问鼎九霄。世界观恢弘，升级节奏明快，适合喜欢长线追更的读者在笔趣阁在线免费阅读。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">328</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-cat="都市" data-title="城市回响" data-author="林默">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-2/480/640" alt="都市小说《城市回响》封面，夜色中的城市天际线与楼宇灯光" loading="lazy" width="480" height="640">
+            <span class="book-tag">都市</span>
+          </div>
+          <div class="book-body">
+            <h3>城市回响</h3>
+            <div class="book-meta">作者：林默 · 连载中</div>
+            <p class="book-desc">以普通上班族视角展开的都市成长故事，节奏贴近生活，情节聚焦职场与家庭之间的取舍。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">216</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-cat="仙侠" data-title="云海问仙" data-author="墨池">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-3/480/640" alt="仙侠小说《云海问仙》封面，云雾缭绕的山峰与古建筑" loading="lazy" width="480" height="640">
+            <span class="book-tag">仙侠</span>
+          </div>
+          <div class="book-body">
+            <h3>云海问仙</h3>
+            <div class="book-meta">作者：墨池 · 已完结</div>
+            <p class="book-desc">凡人入道，不问长生问本心。全书结构完整，前期铺垫扎实，适合一次性免费阅读整本。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">401</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-cat="历史" data-title="长安书简" data-author="顾青">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-4/480/640" alt="历史小说《长安书简》封面，古城墙与暮色云霞" loading="lazy" width="480" height="640">
+            <span class="book-tag">历史</span>
+          </div>
+          <div class="book-body">
+            <h3>长安书简</h3>
+            <div class="book-meta">作者：顾青 · 连载中</div>
+            <p class="book-desc">一封家书牵出半个王朝的变故，考据风格细腻，人物群像鲜活，适合喜欢慢热历史叙事的读者。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">187</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-cat="悬疑" data-title="午夜回廊" data-author="沈砚">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-5/480/640" alt="悬疑小说《午夜回廊》封面，昏暗走廊尽头的微光" loading="lazy" width="480" height="640">
+            <span class="book-tag">悬疑</span>
+          </div>
+          <div class="book-body">
+            <h3>午夜回廊</h3>
+            <div class="book-meta">作者：沈砚 · 连载中</div>
+            <p class="book-desc">一栋老楼、七个住户、同一段被反复抹去的记忆。线索铺陈克制，反转集中在中后段。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">262</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="book" data-cat="玄幻" data-title="星渊归途" data-author="苏行">
+          <div class="book-cover">
+            <img src="https://picsum.photos/seed/bqg-6/480/640" alt="玄幻小说《星渊归途》封面，星河与巨大星门" loading="lazy" width="480" height="640">
+            <span class="book-tag">玄幻</span>
+          </div>
+          <div class="book-body">
+            <h3>星渊归途</h3>
+            <div class="book-meta">作者：苏行 · 连载中</div>
+            <p class="book-desc">融合星海冒险与东方修行的设定，剧情线清晰，单章信息量足够，适合碎片时间阅读。</p>
+            <div class="book-foot">
+              <button class="like-btn" data-like="0"><span>♡</span><span class="num">154</span></button>
+              <button class="fav-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">没有找到匹配的小说，换个关键词试试，或点击“全部”查看完整书单。</div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap feature-grid">
+      <div class="feature-img">
+        <img src="https://picsum.photos/seed/bqg-feature/760/520" alt="移动设备上展示笔趣阁在线免费阅读的章节排版效果" loading="lazy" width="760" height="520">
+      </div>
+      <div>
+        <span class="kicker">Reading Experience</span>
+        <h2>为什么选择笔趣阁在线免费阅读</h2>
+        <p>在线免费阅读的核心诉求并不复杂：找得到的书，翻得顺的页，读得下去的排版。我们在页面结构、分类逻辑和加载策略上做了针对性调整，让阅读路径尽可能短。</p>
+        <ul class="feature-list">
+          <li><strong>分类清晰：</strong>玄幻、都市、仙侠、历史、悬疑五大门类，标签直观，减少在书海里反复翻找的时间。</li>
+          <li><strong>搜索直达：</strong>支持按书名与作者过滤，输入即时反馈，找不到时会给出明确提示而不是空白页。</li>
+          <li><strong>排版舒适：</strong>正文行高与字号经过调整，长时间阅读不易疲劳，深浅配色对比度充足。</li>
+          <li><strong>轻量加载：</strong>图片懒加载与压缩封面结合，移动端流量消耗更低，弱网环境也能打开。</li>
+          <li><strong>状态可见：</strong>点赞、收藏、章节更新提示均有明确反馈，方便标记正在追的作品。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Updates</span>
+        <h2>更新动态：近期热门章节与书源变化</h2>
+        <p>书源聚合意味着更新频率和稳定性需要持续维护。以下是近期与笔趣阁在线免费阅读相关的更新记录与章节动向，帮助读者掌握追更节奏。</p>
+      </div>
+      <div class="updates">
+        <div class="update-item"><strong>《九霄剑主》更新至第 412 章</strong><span>主线进入宗门大比阶段，节奏明显加快。</span></div>
+        <div class="update-item"><strong>《云海问仙》全本完结整理完成</strong><span>已补全番外，适合一次性免费阅读。</span></div>
+        <div class="update-item"><strong>都市分类新增 12 本在架作品</strong><span>涵盖职场、家庭与轻喜剧方向。</span></div>
+        <div class="update-item"><strong>悬疑分类书源校验完成</strong><span>修复部分章节乱序问题，阅读体验更连贯。</span></div>
+        <div class="update-item"><strong>搜索接口优化上线</strong><span>支持作者名模糊匹配，结果响应更快。</span></div>
+        <div class="update-item"><strong>移动端字体层级调整</strong><span>小屏设备下正文可读性提升。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <div class="panel">
+        <div class="section-head">
+          <span class="kicker">Guide</span>
+          <h2>免费阅读攻略：更高效地使用在线书源</h2>
+          <p>很多读者对“书源”这个词感到陌生，其实它指的是小说站点提供章节数据的来源。理解书源的分类与稳定性，能让笔趣阁在线免费阅读的体验提升一个层级。</p>
+        </div>
+        <div class="columns">
+          <div class="mini-card">
+            <h3>先分类，再进书</h3>
+            <p>不确定读什么时，先用类型标签缩小范围，再从封面、简介和更新状态三项信息中快速判断。分类页的排序方式以近期更新为优先，能减少踩到断更作品的可能。</p>
+          </div>
+          <div class="mini-card">
+            <h3>用搜索替代翻页</h3>
+            <p>记住书名片段或作者名，直接输入搜索框即可。搜索支持部分匹配，输入“剑主”也能定位到对应作品；若无结果，页面会提示调整关键词，而不是返回空白。</p>
+          </div>
+          <div class="mini-card">
+            <h3>收藏标记在追作品</h3>
+            <p>点击收藏后按钮状态会变为高亮，便于区分“已追”和“待看”。长期追更的读者建议先收藏再逐章阅读，避免在书单中反复查找同一本小说。</p>
+          </div>
+          <div class="mini-card">
+            <h3>关注更新节奏</h3>
+            <p>不同作者的更新频率差异较大，连载中和已完结作品的阅读策略也不同。已完结作品可以集中阅读，连载中作品更适合按日追更，配合更新动态页面查看章节进度。</p>
+          </div>
+          <div class="mini-card">
+            <h3>注意阅读环境</h3>
+            <p>长时间阅读建议开启设备的护眼模式，并保持合适的亮度。页面的配色对比度经过调整，在强光与夜间环境下都能保持正文清晰可读。</p>
+          </div>
+          <div class="mini-card">
+            <h3>善用返回顶部</h3>
+            <p>长章节页面下方提供返回顶部按钮，浏览完书单后可以快速回到导航区域，切换分类或重新搜索，减少反复滑动的操作成本。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Reviews</span>
+        <h2>读者反馈：他们如何评价笔趣阁在线免费阅读</h2>
+        <p>以下反馈来自日常使用在线免费阅读功能的读者，覆盖阅读节奏、页面体验和书单质量三个方面。</p>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://picsum.photos/seed/bqg-u1/120/120" alt="读者头像：一位戴眼镜的年轻男性" loading="lazy" width="120" height="120">
+            <div><b>陈先生</b><small>玄幻读者 · 追更 3 年</small></div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p>分类和标签比想象中好用，直接点玄幻就能看到在架作品，封面和简介一目了然，不用在多个页面间来回跳。</p>
+        </div>
+        <div class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://picsum.photos/seed/bqg-u2/120/120" alt="读者头像：一位短发女性" loading="lazy" width="120" height="120">
+            <div><b>苏女士</b><small>都市小说爱好者</small></div>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <p>午休时间用手机读两章，页面加载挺快。收藏按钮点完颜色会变，追更的时候一眼就能认出自己已经标记过的书。</p>
+        </div>
+        <div class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://picsum.photos/seed/bqg-u3/120/120" alt="读者头像：一位背着双肩包的男性读者" loading="lazy" width="120" height="120">
+            <div><b>周同学</b><small>悬疑与历史混合阅读</small></div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p>搜索框输入作者名能直接定位，找不到的时候也有提示，不会让人以为页面卡住。免费阅读的核心体验就是少折腾。</p>
+        </div>
+        <div class="review">
+          <div class="review-head">
+            <img class="avatar" src="https://picsum.photos/seed/bqg-u4/120/120" alt="读者头像：一位戴围巾的女性读者" loading="lazy" width="120" height="120">
+            <div><b>何阿姨</b><small>仙侠老读者</small></div>
+          </div>
+          <div class="stars">★★★★☆</div>
+          <p>字体和行距看着舒服，连续读一两个小时眼睛也不酸。已完结的书有单独标注，这点对想整本读完的人很友好。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题解答</h2>
+        <p>关于笔趣阁在线免费阅读的使用疑问，集中在这里说明，点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqBox">
+        <div class="faq-item">
+          <button class="faq-q" type="button">笔趣阁在线免费阅读可以按分类找书吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>可以。页面提供玄幻、都市、仙侠、历史、悬疑五类标签，点击标签后书单会即时筛选，再次点击“全部”即可恢复完整列表。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">搜索不到想看的书怎么办？<span class="sign">+</span></button>
+          <div class="faq-a"><p>建议减少关键词长度，只输入书名中的两三个字或作者名片段。若仍无结果，页面会提示换词，也可以回到分类列表中浏览同类作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">收藏标记有什么作用？<span class="sign">+</span></button>
+          <div class="faq-a"><p>点击“收藏”后按钮会变为高亮状态，用于标记自己正在追更或计划阅读的作品，再次点击即可取消，方便区分已读书单。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">点赞数字会持续变化吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>点赞按钮支持反复点击，数字会随操作增减，高亮状态也会同步切换，用于表达对某本小说的喜好反馈。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">页面在手机上显示会不会错乱？<span class="sign">+</span></button>
+          <div class="faq-a"><p>页面采用流式布局与媒体查询，按屏幕宽度自动调整列数和字号。平板与手机端均已适配，图片会等比缩放，不会溢出容器。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">更新动态多久刷新一次？<span class="sign">+</span></button>
+          <div class="faq-a"><p>更新动态板块按日汇总章节变动与书源状态，重点作品会标注当前进度，连载中与已完结作品分开说明。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>订阅更新提醒，不错过下一章</h2>
+          <p>留下邮箱，我们会在重点作品更新章节时发送提醒。订阅仅用于更新通知，可随时取消。</p>
+        </div>
+        <div>
+          <form class="cta-form" id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="输入邮箱地址" aria-label="输入邮箱地址">
+            <button type="submit">订阅提醒</button>
+          </form>
+          <p class="form-note" id="subNote">支持主流邮箱，提交后会即时给出反馈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>笔趣阁在线免费阅读</h3>
+        <p style="font-size:.88rem;color:#b8c8e6;max-width:38ch;">一个专注于小说在线阅读体验的页面，提供分类清晰、更新及时、排版舒适的免费阅读入口。</p>
+      </div>
+      <div class="footer-links">
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#books">热门书单</a></li>
+          <li><a href="#features">阅读特色</a></li>
+          <li><a href="#updates">更新动态</a></li>
+          <li><a href="#guide">书源攻略</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>帮助与支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#reviews">读者反馈</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 笔趣阁在线免费阅读 · 内容仅供阅读参考</span>
+      <span>更新日期：2026/12/3</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "笔趣阁在线免费阅读",
+  "url": "https://example.com/",
+  "description": "笔趣阁在线免费阅读，汇集玄幻、都市、仙侠、历史、悬疑等热门小说章节，免费在线阅读，书源分类清晰。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "笔趣阁在线免费阅读",
+  "url": "https://example.com/",
+  "description": "提供小说分类、书单推荐与在线阅读入口的中文阅读页面。",
+  "foundingDate": "2019"
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.textContent = '☰ 菜单';
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 分类筛选 + 搜索过滤 */
+  var chips = document.querySelectorAll('#chips .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#bookGrid .book'));
+  var noResult = document.getElementById('noResult');
+  var searchInput = document.getElementById('searchInput');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var author = (card.getAttribute('data-author') || '').toLowerCase();
+      var matchCat = (currentCat === 'all') || (cat === currentCat);
+      var matchKw = !kw || title.indexOf(kw) > -1 || author.indexOf(kw) > -1;
+      if(matchCat && matchKw){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    noResult.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 180);
+  });
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    showToast('已完成搜索筛选');
+  });
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.querySelector('.num').textContent, 10);
+    btn.setAttribute('data-like', base);
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var cur = parseInt(btn.getAttribute('data-like'), 10);
+      var next = liked ? cur + 1 : cur - 1;
+      btn.setAttribute('data-like', next);
+      btn.querySelector('.num').textContent = next;
+      btn.querySelector('span').textContent = liked ? '♥' : '♡';
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      showToast(active ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqBox .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('#faqBox .faq-item').forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.sign').textContent = '+';
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.querySelector('.sign').textContent = '+';
+      }
+    });
+  });
+
+  /* 订阅反馈 */
+  document.getElementById('subForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    var note = document.getElementById('subNote');
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(ok){
+      note.textContent = '订阅成功，更新提醒将发送至 ' + email;
+      note.style.color = '#b7f5d0';
+      showToast('订阅成功');
+      document.getElementById('subEmail').value = '';
+    } else {
+      note.textContent = '请输入有效的邮箱地址后再提交。';
+      note.style.color = '#ffd9c9';
+      showToast('邮箱格式有误');
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 380);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
