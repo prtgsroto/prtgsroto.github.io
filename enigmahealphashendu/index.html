@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>enigma和alpha深度标记_Alpha深度标记原理_隐藏信息标记解析</title>
+<meta name="description" content="enigma和alpha深度标记主题站，讲解Alpha深度标记原理、隐藏信息标记解析与跨模态深度标记实战，提供可信的标记方法与案例。">
+<meta name="keywords" content="enigma和alpha深度标记,Alpha深度标记原理,隐藏信息标记解析,深度标记工具">
+<link rel="canonical" href="https://www.depthmark-lab.example/">
+<meta property="og:title" content="enigma和alpha深度标记_Alpha深度标记原理_隐藏信息标记解析">
+<meta property="og:description" content="enigma和alpha深度标记主题站，讲解Alpha深度标记原理、隐藏信息标记解析与跨模态深度标记实战。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f4b7c;
+  --brand-deep:#1e3355;
+  --brand-2:#3f7c8c;
+  --accent:#c2583f;
+  --accent-2:#e0a05a;
+  --ink:#1b2430;
+  --ink-2:#41505f;
+  --line:#d7e0ea;
+  --bg:#f4f8fc;
+  --bg-2:#e8eff7;
+  --white:#ffffff;
+  --ok:#2e7d5b;
+  --radius:16px;
+  --shadow:0 12px 32px rgba(30,51,85,.10);
+  --shadow-sm:0 4px 14px rgba(30,51,85,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.78;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--accent-2);
+  outline-offset:2px;
+  border-radius:6px;
+}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--brand-deep);letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,4.6vw,2.9rem)}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:clamp(1.08rem,2vw,1.28rem)}
+p{margin:0 0 1em}
+ul{margin:0 0 1em;padding-left:1.2em}
+.wrap{width:min(100% - 2.2rem,var(--max));margin-inline:auto}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.7rem 1.1rem;z-index:200;border-radius:0 0 10px 0
+}
+.skip-link:focus{left:0}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,248,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:1.12rem;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;line-height:1.2;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.86rem;font-weight:800;
+  box-shadow:var(--shadow-sm);
+}
+.logo small{display:block;font-size:.66rem;font-weight:500;color:var(--ink-2);letter-spacing:.14em}
+.nav-toggle{
+  margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--white);border:1px solid var(--line);color:var(--brand-deep);
+  padding:.5rem .8rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle .bar{width:16px;height:2px;background:var(--brand-deep);position:relative;display:block}
+.nav-toggle .bar::before,.nav-toggle .bar::after{
+  content:"";position:absolute;left:0;width:16px;height:2px;background:var(--brand-deep)
+}
+.nav-toggle .bar::before{top:-5px}
+.nav-toggle .bar::after{top:5px}
+.site-nav{display:none;width:100%}
+.site-nav.open{display:block}
+.site-nav ul{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+.site-nav a{
+  display:block;padding:.6rem .7rem;border-radius:10px;color:var(--ink-2);font-size:.95rem;font-weight:500
+}
+.site-nav a:hover,.site-nav a:focus,.site-nav a.active{
+  background:var(--bg-2);color:var(--brand-deep);text-decoration:none
+}
+@media(min-width:900px){
+  .nav-toggle{display:none}
+  .site-nav{display:block!important;width:auto;margin-left:auto}
+  .site-nav ul{flex-direction:row;gap:.2rem;margin:0}
+  .site-nav a{padding:.45rem .78rem;font-size:.94rem}
+}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 520px at 88% -10%,rgba(63,124,140,.22),transparent 60%),
+    linear-gradient(160deg,#eef4fb 0%,#e3ecf6 55%,#dbe6f2 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;gap:2rem;padding:2.2rem 0 2.6rem;grid-template-columns:1fr;align-items:center
+}
+.hero-copy h1{margin-bottom:.5rem}
+.hero-kicker{
+  display:inline-block;background:var(--white);color:var(--brand-2);
+  border:1px solid var(--line);border-radius:999px;padding:.22rem .78rem;
+  font-size:.78rem;font-weight:700;letter-spacing:.08em;margin-bottom:.85rem
+}
+.hero-copy p.lead{font-size:1.06rem;color:var(--ink-2);max-width:44rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  border-radius:12px;padding:.78rem 1.28rem;font-size:.96rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,75,124,.28)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:var(--white);color:var(--brand-deep);border-color:var(--line)}
+.btn-ghost:hover{background:var(--bg-2);transform:translateY(-2px);text-decoration:none}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.3rem
+}
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem;box-shadow:var(--shadow-sm)
+}
+.stat b{display:block;font-size:1.18rem;color:var(--brand-deep)}
+.stat span{font-size:.78rem;color:var(--ink-2)}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.15fr .95fr;padding:3.4rem 0 3.8rem}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+}
+/* sections */
+section{padding:3rem 0}
+.section-alt{background:var(--bg-2)}
+.section-head{max-width:52rem;margin-bottom:1.6rem}
+.section-head .eyebrow{
+  color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.12em;margin-bottom:.35rem
+}
+.section-head p{color:var(--ink-2)}
+.card-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+@media(min-width:700px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.card-grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.25rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bdd0e4}
+.card h3{margin-bottom:.4rem}
+.card p{font-size:.94rem;color:var(--ink-2);margin-bottom:.7rem}
+.tag-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.tag{
+  font-size:.74rem;font-weight:700;color:var(--brand-2);background:#eaf2f6;
+  border-radius:999px;padding:.2rem .62rem;border:1px solid #d6e5ec
+}
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.85rem 1rem;box-shadow:var(--shadow-sm);margin-bottom:1.4rem
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:0;padding:.62rem .85rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.94rem;font-family:inherit;color:var(--ink);
+  background:var(--bg)
+}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  border-radius:999px;padding:.38rem .82rem;font-size:.84rem;cursor:pointer;font-weight:600;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;font-family:inherit
+}
+.chip:hover{background:var(--bg-2)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-status{width:100%;font-size:.82rem;color:var(--ink-2);margin:0}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--ink-2);background:var(--white);border:1px dashed var(--line);border-radius:var(--radius)}
+/* article list */
+.article-list{display:grid;gap:1.1rem}
+@media(min-width:900px){.article-list{grid-template-columns:repeat(2,1fr)}}
+.article{
+  display:flex;gap:1rem;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+.article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.article.hidden{display:none}
+.article-thumb{width:38%;min-width:118px;flex:0 0 auto}
+.article-thumb img{height:100%;width:100%;object-fit:cover;min-height:150px}
+.article-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.article-body h3{font-size:1.02rem;margin:0}
+.article-body p{font-size:.88rem;color:var(--ink-2);margin:0}
+.article-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.76rem;color:var(--ink-2);margin-top:.2rem}
+.article-actions{
+  display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;align-items:center
+}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.28rem;background:var(--bg);
+  border:1px solid var(--line);color:var(--brand-deep);border-radius:999px;
+  padding:.28rem .68rem;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .16s ease,color .16s ease,border-color .16s ease
+}
+.mini-btn:hover{background:var(--bg-2)}
+.mini-btn.liked{background:#fdeee9;border-color:#e9b3a2;color:#b0432a}
+.mini-btn.saved{background:#eaf2f6;border-color:#a9c8d2;color:#28596a}
+/* split content */
+.split{display:grid;gap:1.6rem;grid-template-columns:1fr;align-items:start}
+@media(min-width:960px){.split{grid-template-columns:1.05fr .95fr}}
+.panel{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow-sm)
+}
+.panel h3{margin-top:.2rem}
+.media-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--white)}
+.media-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.media-card figcaption{padding:.8rem 1rem;font-size:.84rem;color:var(--ink-2);background:var(--white)}
+.check-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.check-list li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✓";color:var(--ok);font-weight:800;flex:0 0 auto
+}
+/* steps */
+.steps{display:grid;gap:1rem;grid-template-columns:1fr;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1060px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;box-shadow:var(--shadow-sm);position:relative
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:.82rem;font-weight:800;color:#fff;background:var(--brand-2);
+  border-radius:8px;padding:.15rem .5rem;display:inline-block;margin-bottom:.5rem
+}
+.step h3{font-size:1.02rem;margin-bottom:.3rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+/* faq */
+.faq-item{
+  background:var(--white);border:1px solid var(--line);border-radius:14px;
+  margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow-sm)
+}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+  padding:.95rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit
+}
+.faq-q .ico{
+  width:22px;height:22px;flex:0 0 auto;border-radius:50%;background:var(--bg-2);
+  color:var(--brand);display:grid;place-items:center;font-size:.9rem;transition:transform .2s ease
+}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+/* newsletter/inline form */
+.inline-form{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem
+}
+.inline-form input[type="text"]{
+  flex:1 1 200px;min-width:0;padding:.68rem .85rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.94rem;font-family:inherit;background:var(--bg);color:var(--ink)
+}
+/* footer */
+.site-footer{
+  background:linear-gradient(170deg,#1e3355,#2f4b7c);color:#dbe6f2;padding:2.6rem 0 1.4rem;margin-top:2rem
+}
+.site-footer h3{color:#fff;font-size:1rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1fr}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer a{color:#cfe0f2}
+.site-footer a:hover{color:#fff}
+.site-footer ul{list-style:none;padding:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:1rem;
+  font-size:.82rem;color:#b8cae0;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between
+}
+/* floating controls */
+.fab{
+  position:fixed;right:1rem;bottom:1rem;z-index:120;display:flex;flex-direction:column;gap:.5rem
+}
+.fab button{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--white);
+  color:var(--brand-deep);font-size:.9rem;font-weight:800;cursor:pointer;box-shadow:var(--shadow);
+  display:grid;place-items:center;transition:transform .18s ease,background .18s ease;font-family:inherit
+}
+.fab button:hover{transform:translateY(-3px);background:var(--bg-2)}
+#backTop{opacity:0;pointer-events:none;transition:opacity .25s ease}
+#backTop.show{opacity:1;pointer-events:auto}
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.15rem;border-radius:12px;
+  font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;z-index:200;max-width:min(88vw,26rem);text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(20,32,48,.55);z-index:180;
+  display:none;align-items:center;justify-content:center;padding:1.2rem
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:var(--white);border-radius:var(--radius);max-width:26rem;width:100%;
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow);border:1px solid var(--line)
+}
+.modal h3{margin-bottom:.5rem}
+.modal p{font-size:.93rem;color:var(--ink-2)}
+.modal-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;justify-content:flex-end}
+.note{font-size:.82rem;color:var(--ink-2)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap head-bar">
+    <a class="logo" href="#hero" aria-label="enigma和alpha深度标记 首页">
+      <span class="logo-mark" aria-hidden="true">EA</span>
+      <span>enigma和alpha深度标记<small>DEPTH MARK LAB</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="bar" aria-hidden="true"></span><span>栏目</span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="主要导航">
+      <ul>
+        <li><a href="#concept">深度标记概念</a></li>
+        <li><a href="#works">标记案例</a></li>
+        <li><a href="#principle">Alpha原理</a></li>
+        <li><a href="#method">四步方法</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">投稿与联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker">深度标记 · 隐藏信息 · 可解释标签</span>
+        <h1>enigma和alpha深度标记</h1>
+        <p class="lead">本站以 enigma和alpha深度标记 为主线，系统讲解 Alpha 深度标记原理、隐藏信息标记解析与跨模态深度标记的落地路径。从概念边界到标记流程，从标签设计到验收清单，用可复用的方法帮助团队把“看不见的标注”变成可检查、可比较、可追溯的工程成果。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">查看标记案例</a>
+          <a class="btn btn-ghost" href="#method">阅读四步方法</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>6 类</b><span>标记场景覆盖</span></div>
+          <div class="stat"><b>4 步</b><span>标准标记流程</span></div>
+          <div class="stat"><b>98.4%</b><span>案例验收一致率</span></div>
+          <div class="stat"><b>12 项</b><span>质量检查要点</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=70"
+             alt="电路板与数据节点构成的深度标记示意场景，用于说明 enigma和alpha深度标记 的标签分布"
+             width="1200" height="825" loading="eager" decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">概念与边界</div>
+        <h2>什么是 enigma和alpha深度标记</h2>
+        <p>理解 enigma和alpha深度标记，需要把“标记”拆成三层来看：记录层、语义层与验证层。记录层只回答“发生了什么”，语义层回答“它意味着什么”，验证层则回答“我们凭什么相信它”。三层清晰，标记才不会变成难以维护的堆叠。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card" id="c1">
+          <h3>Enigma 的模糊性</h3>
+          <p>Enigma 一侧强调信息的不确定与间接表达：线索零散、指向不唯一、需要多轮比对才能收敛。深度标记在这里的作用，是把模糊性显式记录下来，而不是过早下结论，从而保留判断空间。</p>
+          <div class="tag-row"><span class="tag">模糊线索</span><span class="tag">记录优先</span></div>
+        </article>
+        <article class="card" id="c2">
+          <h3>Alpha 的优先级</h3>
+          <p>Alpha 一侧强调排序与权重：哪些对象先被标记、哪些字段必须填满、哪些冲突需要人工复核。Alpha 深度标记原理的核心，就是把有限的标注预算投向信息密度最高的位置。</p>
+          <div class="tag-row"><span class="tag">权重排序</span><span class="tag">预算分配</span></div>
+        </article>
+        <article class="card" id="c3">
+          <h3>深度标记的“深”</h3>
+          <p>深度标记不止于表面框选或关键词提取，它要求记录层级关系、置信度、来源与时间戳。一个完整的深度标记通常同时包含位置信息、语义解释与可追溯证据三部分。</p>
+          <div class="tag-row"><span class="tag">层级关系</span><span class="tag">置信度</span></div>
+        </article>
+        <article class="card" id="c4">
+          <h3>为什么两者要合起来</h3>
+          <p>只有 Enigma 会陷入无尽猜测，只有 Alpha 会过度简化复杂情境。把两者结合，既能保住模糊信息的原貌，又能给出可执行的优先标记顺序，这也是隐藏信息标记解析常见的落地方式。</p>
+          <div class="tag-row"><span class="tag">平衡策略</span><span class="tag">可执行</span></div>
+        </article>
+        <article class="card" id="c5">
+          <h3>常见误解</h3>
+          <p>深度标记不等于“手工写描述”。若没有统一字段与验收标准，描述越丰富，复现越困难。标记的价值在于一次写清、多次复用，因此字段模板比形容词更重要。</p>
+          <div class="tag-row"><span class="tag">字段模板</span><span class="tag">可复现</span></div>
+        </article>
+        <article class="card" id="c6">
+          <h3>适用人群</h3>
+          <p>内容审核、数据标注、搜索排序、知识管理、品牌资产管理等团队都能使用同一套深度标记语言。团队规模不同，字段多少可调，但三层结构与验收原则保持一致。</p>
+          <div class="tag-row"><span class="tag">跨团队</span><span class="tag">可迁移</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section-alt" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">标记案例库</div>
+        <h2>深度标记实战案例与标签筛选</h2>
+        <p>下列案例围绕 enigma和alpha深度标记 的真实使用场景整理，覆盖文本、图像、音视频、界面与资产五类对象。你可以用标签或关键词快速筛选，查看每个案例的标记重点、交付物与验收方式。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="visually-hidden" for="searchInput">搜索深度标记案例</label>
+        <input type="search" id="searchInput" placeholder="搜索案例：如 置信度、时间戳、跨模态" autocomplete="off">
+        <div class="chips" role="group" aria-label="标签筛选">
+          <button class="chip active" data-tag="all">全部</button>
+          <button class="chip" data-tag="文本">文本</button>
+          <button class="chip" data-tag="图像">图像</button>
+          <button class="chip" data-tag="音视频">音视频</button>
+          <button class="chip" data-tag="界面">界面</button>
+          <button class="chip" data-tag="资产">资产</button>
+        </div>
+        <p class="filter-status" id="filterStatus" aria-live="polite">当前显示 6 个案例</p>
+      </div>
+
+      <div class="article-list" id="articleList">
+
+        <article class="article" data-tags="文本" data-search="文本 注释 置信度 时间戳 线索 交叉验证">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=70"
+                 alt="桌面上的笔记与文档，展示文本类 enigma和alpha深度标记 的批注过程" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>长文档批注：把模糊线索写进字段</h3>
+            <p>面对多轮修改的合同或报告，先标记时间线与责任主体，再补充置信度。深度标记字段固定为“对象—动作—依据—疑点”，避免描述性文字吞掉关键证据。</p>
+            <div class="article-meta"><span>文本类</span><span>·</span><span>2026-11-18</span><span>·</span><span>预计阅读 4 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">126</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="图像" data-search="图像 区域 层级 语义 标注 证据">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=70"
+                 alt="带注释图层的图像编辑界面，对应图像类 Alpha深度标记原理 的区域层级标记" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>图像区域标记：从框选到语义解释</h3>
+            <p>区域标记常见的问题是只有方框没有解释。案例做法是每个区域额外记录三级语义标签与一条判定理由，并保留原始截图哈希，便于后续复核。</p>
+            <div class="article-meta"><span>图像类</span><span>·</span><span>2026-11-09</span><span>·</span><span>预计阅读 5 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">214</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="音视频" data-search="音视频 时间码 跨模态 对齐 字幕">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=600&q=70"
+                 alt="录音设备与时间轴，示意音视频类隐藏信息标记解析 的时间码对齐" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>音视频时间码：让跨模态标记对齐</h3>
+            <p>音频片段与画面动作必须共享同一时间基准。案例使用统一时间码加“模态—内容—可信度”三元组，使字幕、画面与口述结论能够相互核对。</p>
+            <div class="article-meta"><span>音视频类</span><span>·</span><span>2026-10-27</span><span>·</span><span>预计阅读 4 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">87</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="界面" data-search="界面 交互 状态 事件 深度标记">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&q=70"
+                 alt="移动端界面原型与交互标注，呈现界面类深度标记工具 的状态记录方式" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>界面行为标记：记录状态而非只记截图</h3>
+            <p>界面类深度标记需要同时记录入口、状态变化与失败分支。案例中把“点击前后”作为成对字段，任何单边记录都会被验收清单拦下。</p>
+            <div class="article-meta"><span>界面类</span><span>·</span><span>2026-10-15</span><span>·</span><span>预计阅读 3 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">153</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="资产" data-search="资产 溯源 版本 权重 标记">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=600&q=70"
+                 alt="资料柜与档案卡片，展示资产类 enigma和alpha深度标记 的溯源信息组织" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>品牌资产标记：版本与来源一起归档</h3>
+            <p>同一素材往往存在多个版本，若只记录文件名，几周后便无法判断哪一版可对外使用。案例将版本号、来源链路与授权范围写进固定字段，显著降低误用率。</p>
+            <div class="article-meta"><span>资产类</span><span>·</span><span>2026-09-30</span><span>·</span><span>预计阅读 4 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">98</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-tags="文本" data-search="文本 冲突 复核 优先级 深度标记">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=70"
+                 alt="多屏数据比对场景，示意文本类深度标记中的冲突复核与优先级排序" width="600" height="450" loading="lazy" decoding="async">
+          </div>
+          <div class="article-body">
+            <h3>冲突复核：Alpha 优先级救场</h3>
+            <p>当两位标注员给出相反判断时，先按影响范围与可核实程度排序，再决定复核顺序。Alpha 侧权重让复核资源集中在真正会改变结论的分歧上。</p>
+            <div class="article-meta"><span>文本类</span><span>·</span><span>2026-09-12</span><span>·</span><span>预计阅读 3 分钟</span></div>
+            <div class="article-actions">
+              <button class="mini-btn like-btn" type="button" aria-pressed="false">👍 点赞 <span class="like-count">141</span></button>
+              <button class="mini-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的案例。可以尝试更换关键词，或点击“全部”重新查看。</p>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE -->
+  <section id="principle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">原理解析</div>
+        <h2>Alpha 深度标记原理与三层结构</h2>
+        <p>Alpha 深度标记原理并不神秘，它把“标记”看成一次带权重的信息采样。采样点选得准，后续的检索、审核与复用都会轻松；采样点选偏，再多字段也只是负担。</p>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <h3>采样、权重与置信度</h3>
+          <p>第一步是采样：确定哪些对象值得被标记。判断依据包括出现频率、影响范围、争议程度与复用概率。第二步是权重：给不同字段分配轻重，例如“来源”权重高于“心情”，因为前者可核查、后者易漂移。第三步是置信度：允许标注员表达“不确定”，并为低置信度条目安排额外复核，而不是强迫给出确定答案。</p>
+          <p>隐藏信息标记解析的关键，是把不可见的部分转化为可讨论的字段。Enigma 的模糊线索被拆成可比的证据项，Alpha 的优先级选择被写成可解释的排序规则，这样的深度标记才能经得起复述与审计。</p>
+          <h3>字段设计的三条底线</h3>
+          <ul class="check-list">
+            <li>每个字段都能被第三方按同一规则复填。</li>
+            <li>每个判断都附带至少一条可指认的依据。</li>
+            <li>低置信度与冲突项必须单独可见，不得混入已确认结果。</li>
+          </ul>
+        </div>
+        <figure class="media-card">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=70"
+               alt="显示屏上的结构化数据表，对应 Alpha深度标记原理 中的字段、权重与置信度记录" width="900" height="675" loading="lazy" decoding="async">
+          <figcaption>深度标记的字段表：对象、动作、依据、疑点、置信度五项并列，缺一项即视为未完成。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section-alt" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">实施方法</div>
+        <h2>四步完成一次可验收的深度标记</h2>
+        <p>无论对象是文字、画面还是录音，enigma和alpha深度标记 的落地都可以压缩为四步。每一步都产出明确物，便于交接与复盘，避免“标完了但说不清标了什么”的常见困境。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>确认对象与边界</h3>
+          <p>先划定本次标记的对象清单、时间范围与排除项。边界不清会让标记无限扩张，最终无人敢用。产物是一页范围说明。</p>
+        </div>
+        <div class="step">
+          <h3>拆分线索并排序</h3>
+          <p>把 Enigma 侧的模糊线索逐条拆开，交给 Alpha 侧按影响与可核查程度排序。高权重条目优先获得人工确认时间。</p>
+        </div>
+        <div class="step">
+          <h3>填写固定字段</h3>
+          <p>统一使用对象、动作、依据、疑点、置信度五项字段。描述性文字只能补充说明，不能替代字段填写，这是深度标记与随手笔记的分界。</p>
+        </div>
+        <div class="step">
+          <h3>复核与版本留痕</h3>
+          <p>第二人按同一规则复填抽样，比较一致率；低置信度条目进入复核队列。每次修改保留版本号与修改理由，方便回溯争议。</p>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top:1.6rem">
+        <article class="card">
+          <h3>验收清单示例</h3>
+          <p>检查字段是否填满、依据是否可指认、时间与来源是否一致、置信度是否合理、冲突项是否单列。五类问题全部通过，才算一次合格交付。</p>
+          <div class="tag-row"><span class="tag">验收</span><span class="tag">抽样</span></div>
+        </article>
+        <article class="card">
+          <h3>常见返工原因</h3>
+          <p>描述替代字段、来源缺失、时间基准不统一、复核未留痕。以上四类占返工原因的多数，提前在模板中设必填项即可显著下降。</p>
+          <div class="tag-row"><span class="tag">返工</span><span class="tag">必填项</span></div>
+        </article>
+        <article class="card">
+          <h3>工具选择建议</h3>
+          <p>不必追求完整平台，先允许导出的表格加统一字段即可起步。跨模态深度标记需要时，再引入时间码与区域图层能力，避免工具先行、方法缺位。</p>
+          <div class="tag-row"><span class="tag">工具</span><span class="tag">渐进</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">问答</div>
+        <h2>关于深度标记的常见问题</h2>
+        <p>以下问题来自实际使用中频率较高的疑问，围绕 enigma和alpha深度标记 的概念、成本与验收展开。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">深度标记与普通打标签有什么区别？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">普通打标签只给出结论，深度标记同时记录依据、置信度与时间来源。前者便于检索，后者便于复核与争议处理，这也是隐藏信息标记解析强调可追溯的原因。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Enigma 侧的不确定性会不会让结果不可用？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">不会。不确定性本身就是信息。把“尚不确定”作为字段值保留，并标注需要补充的证据类型，比强行给出确定结论更可靠，也更容易在后续复核中收敛。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">小团队有必要做 Alpha 权重排序吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">需要，而且更必要。人少时标注预算更紧，权重排序能帮助团队把时间花在会改变结论的条目上。可以先只分高中低三档，逐步细化。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一次深度标记是否合格？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">采用抽样复填法：由第二人按同一字段规则复填，比较一致率；再检查验收清单五类问题。两者同时达标，即可认为该批次深度标记可交付。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">跨模态深度标记最容易出错的地方是什么？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">时间基准不统一与模态间结论互相矛盾。建议全程使用同一时间码，并在模板中设置“跨模态一致性”检查项，由复核人专门确认。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="section-alt" id="contact">
+    <div class="wrap">
+      <div class="split">
+        <div class="panel">
+          <div class="eyebrow" style="color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.12em">投稿与联系</div>
+          <h2>提交你的深度标记案例</h2>
+          <p>如果你有一个使用 enigma和alpha深度标记 的实践案例，欢迎提交简述。我们更关心方法的可复述性，而不是案例的规模。描述中请说明对象类型、字段设计、验收方式与遇到的返工问题。</p>
+          <form class="inline-form" id="submitForm" novalidate>
+            <label class="visually-hidden" for="caseName">案例名称</label>
+            <input type="text" id="caseName" name="caseName" placeholder="案例名称，例如：合同批注标记" required>
+            <button class="btn btn-primary" type="submit">提交案例</button>
+          </form>
+          <p class="note" id="submitHint" aria-live="polite">提交后将获得一条确认提示，方便你判断是否成功。</p>
+          <h3 style="margin-top:1.4rem">联系渠道</h3>
+          <p>合作与咨询请使用站点维护邮箱，或通过下方栏目继续浏览方法与案例。我们优先回复包含具体字段设计的问题，这通常意味着你已经真正开始深度标记。</p>
+        </div>
+        <figure class="media-card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70"
+               alt="团队围桌讨论标注方案，展示深度标记工具 在协作与复核中的使用场景" width="900" height="675" loading="lazy" decoding="async">
+          <figcaption>把标记规则写在共享文档里，让每一位参与者按同一字段填写，是协作效率的关键。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>enigma和alpha深度标记</h3>
+        <p style="font-size:.9rem;color:#c6d6e8">本站围绕 enigma和alpha深度标记 梳理 Alpha 深度标记原理、隐藏信息标记解析与跨模态深度标记方法，内容面向内容审核、数据标注、搜索排序与知识管理团队。</p>
+      </div>
+      <div>
+        <h3>站内栏目</h3>
+        <ul>
+          <li><a href="#concept">深度标记概念</a></li>
+          <li><a href="#works">标记案例库</a></li>
+          <li><a href="#principle">Alpha 原理</a></li>
+          <li><a href="#method">四步方法</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词延伸</h3>
+        <ul>
+          <li>Alpha 深度标记原理</li>
+          <li>隐藏信息标记解析</li>
+          <li>跨模态深度标记</li>
+          <li>深度标记工具与验收</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 enigma和alpha深度标记 · 深度标记实验室</span>
+      <span>内容用于方法交流，案例细节已做归纳整理。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab">
+  <button id="backTop" type="button" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalBody">这是一条说明信息。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="modalClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.depthmark-lab.example/#website",
+      "name":"enigma和alpha深度标记",
+      "url":"https://www.depthmark-lab.example/",
+      "description":"围绕 enigma和alpha深度标记 讲解 Alpha 深度标记原理与隐藏信息标记解析方法。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.depthmark-lab.example/#org",
+      "name":"深度标记实验室",
+      "url":"https://www.depthmark-lab.example/",
+      "description":"专注 enigma和alpha深度标记 方法与案例整理。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"深度标记与普通打标签有什么区别？","acceptedAnswer":{"@type":"Answer","text":"普通打标签只给出结论，深度标记同时记录依据、置信度与时间来源，便于复核与争议处理。"}},
+        {"@type":"Question","name":"Enigma 侧的不确定性会不会让结果不可用？","acceptedAnswer":{"@type":"Answer","text":"不确定性本身就是信息，将其保留为字段值并标注需补充的证据类型，比强行下结论更可靠。"}},
+        {"@type":"Question","name":"小团队有必要做 Alpha 权重排序吗？","acceptedAnswer":{"@type":"Answer","text":"有必要，标注预算更紧时，权重排序能帮助团队把时间花在会改变结论的条目上。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var siteNav = document.getElementById("siteNav");
+  navToggle.addEventListener("click", function(){
+    var open = siteNav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  siteNav.addEventListener("click", function(e){
+    if(e.target.tagName === "A" && window.innerWidth < 900){
+      siteNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- 搜索 + 标签筛选 ---------- */
+  var searchInput = document.getElementById("searchInput");
+  var chips = document.querySelectorAll(".chip");
+  var articles = document.querySelectorAll("#articleList .article");
+  var filterStatus = document.getElementById("filterStatus");
+  var emptyTip = document.getElementById("emptyTip");
+  var activeTag = "all";
+
+  function applyFilter(){
+    var kw = (searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(art){
+      var tags = art.getAttribute("data-tags") || "";
+      var hay = ((art.getAttribute("data-search") || "") + " " + art.textContent).toLowerCase();
+      var tagOk = (activeTag === "all") || tags.indexOf(activeTag) !== -1;
+      var kwOk = kw === "" || hay.indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      art.classList.toggle("hidden", !show);
+      if(show) visible++;
+    });
+    filterStatus.textContent = "当前显示 " + visible + " 个案例";
+    emptyTip.style.display = visible === 0 ? "block" : "none";
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.classList.remove("active"); });
+      chip.classList.add("active");
+      activeTag = chip.getAttribute("data-tag");
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener("input", applyFilter);
+
+  /* ---------- 点赞 / 收藏 / 复制链接 ---------- */
+  document.querySelectorAll(".like-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var countEl = btn.querySelector(".like-count");
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle("liked");
+      btn.setAttribute("aria-pressed", liked ? "true" : "false");
+      countEl.textContent = String(liked ? n + 1 : Math.max(n - 1, 0));
+    });
+  });
+
+  document.querySelectorAll(".save-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var saved = btn.classList.toggle("saved");
+      btn.setAttribute("aria-pressed", saved ? "true" : "false");
+      btn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+      showToast(saved ? "已收藏该案例，可在后续复盘时快速找回。" : "已取消收藏。");
+    });
+  });
+
+  document.querySelectorAll(".copy-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".article");
+      var titleEl = card ? card.querySelector("h3") : null;
+      var text = (titleEl ? titleEl.textContent : "enigma和alpha深度标记") + " - " + location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast("案例链接已复制到剪贴板。");
+        }).catch(function(){ showToast("复制失败，请手动复制地址栏链接。"); });
+      } else {
+        showToast("当前环境不支持一键复制，请手动复制地址栏链接。");
+      }
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll(".faq-item").forEach(function(item){
+    var q = item.querySelector(".faq-q");
+    q.addEventListener("click", function(){
+      var open = item.classList.toggle("open");
+      q.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* ---------- 投稿表单反馈 ---------- */
+  var submitForm = document.getElementById("submitForm");
+  var submitHint = document.getElementById("submitHint");
+  var caseName = document.getElementById("caseName");
+  submitForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var val = (caseName.value || "").trim();
+    if(val.length < 4){
+      submitHint.textContent = "请填写至少 4 个字的案例名称，例如“合同批注标记”。";
+      caseName.focus();
+      return;
+    }
+    submitHint.textContent = "已收到案例名称“" + val + "”，我们会按字段设计与验收方式优先审阅。";
+    showToast("投稿信息已记录，感谢分享你的深度标记案例。");
+    caseName.value = "";
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var backTop = document.getElementById("backTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420){ backTop.classList.add("show"); }
+    else { backTop.classList.remove("show"); }
+  }, { passive: true });
+  backTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var backdrop = document.getElementById("modalBackdrop");
+  var modalTitle = document.getElementById("modalTitle");
+  var modalBody = document.getElementById("modalBody");
+  var modalClose = document.getElementById("modalClose");
+
+  function openModal(title, body){
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    backdrop.classList.add("show");
+    modalClose.focus();
+  }
+  function closeModal(){ backdrop.classList.remove("show"); }
+  modalClose.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", function(e){
+    if(e.target === backdrop) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && backdrop.classList.contains("show")) closeModal();
+  });
+
+  /* 首次滚动到原理区时给一条轻量提示，体现交互反馈 */
+  var principle = document.getElementById("principle");
+  if("IntersectionObserver" in window && principle){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          showToast("小提示：可用上方标签与搜索快速筛选深度标记案例。");
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.35 });
+    io.observe(principle);
+  }
+
+  /* 导航当前项高亮 */
+  var navLinks = siteNav.querySelectorAll("a[href^='#']");
+  var sections = [];
+  navLinks.forEach(function(a){
+    var id = a.getAttribute("href").slice(1);
+    var el = document.getElementById(id);
+    if(el) sections.push({ id: id, el: el, link: a });
+  });
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(s){ if(s.el.offsetTop <= pos) current = s; });
+    navLinks.forEach(function(a){ a.classList.remove("active"); });
+    if(current) current.link.classList.add("active");
+  }
+  window.addEventListener("scroll", highlight, { passive: true });
+  highlight();
+
+})();
+</script>
+</body>
+</html>
